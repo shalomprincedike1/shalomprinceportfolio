@@ -1,0 +1,158 @@
+/* contact.css - Neon Blue Contact Page */
+
+body {
+  background: #010018;
+  color: #66f9ff;
+  font-family: 'Poppins', sans-serif;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  background: #010018;
+}
+
+nav a {
+  color: #00f0ff;
+  font-weight: 600;
+  text-shadow: 0 0 5px #00f0ff;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  text-shadow: 0 0 20px #00f0ff, 0 0 40px #00c0ff;
+}
+
+h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin: 60px 0;
+  color: #00f0ff;
+  text-shadow: 0 0 15px #00f0ff;
+}
+
+.contact-container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 0 20px 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+}
+
+.contact-info h3 {
+  color: #00f0ff;
+  margin-bottom: 15px;
+}
+
+.contact-item {
+  margin: 10px 0;
+  font-size: 1rem;
+  text-shadow: 0 0 5px #00f0ff;
+}
+
+.contact-socials a {
+  display: inline-block;
+  margin-right: 15px;
+  margin-top: 20px;
+  color: #00f0ff;
+  text-shadow: 0 0 5px #00f0ff;
+  transition: 0.3s;
+}
+
+.contact-socials a:hover {
+  text-shadow: 0 0 20px #00f0ff, 0 0 40px #00c0ff;
+}
+
+.contact-form {
+  background: #0c0c2a;
+  padding: 30px;
+  border-radius: 15px;
+  border: 1px solid #00f0ff;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: 1px solid #00f0ff;
+  background: transparent;
+  color: #66f9ff;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  box-shadow: 0 0 15px #00f0ff;
+}
+
+.contact-form textarea {
+  resize: none;
+  height: 120px;
+}
+
+.contact-form button {
+  padding: 12px 30px;
+  background: #00f0ff;
+  color: #010018;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 15px #00f0ff;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  box-shadow: 0 0 30px #00f0ff, 0 0 60px #00c0ff;
+}
+
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  color: #00f0ff;
+}
+
+@media (max-width: 768px) {
+  .contact-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sent-message {
+  display: none;
+  margin-top: 15px;
+  color: #00ffcc;
+  font-weight: 600;
+  text-align: center;
+  text-shadow: 0 0 10px #00ffcc, 0 0 25px #00c0ff;
+  animation: glowPulse 1.2s infinite;
+}
+
+@keyframes glowPulse {
+  0% {
+    opacity: 0.6;
+    text-shadow: 0 0 10px #00ffcc;
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 25px #00ffcc, 0 0 50px #00c0ff;
+  }
+  100% {
+    opacity: 0.6;
+    text-shadow: 0 0 10px #00ffcc;
+  }
+}
+
+/* WhatsApp icon spacing */
+button i {
+  margin-right: 8px;
+  font-size: 1.1rem;
+}

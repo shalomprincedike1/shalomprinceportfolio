@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Shalom Prince-Dike</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="contact.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="skills.html">Skills</a>
+    <a href="projects.html">Projects</a>
+  </nav>
+
+  <section id="contact" class="fade-in">
+    <h2>Contact Me 📬</h2>
+
+    <div class="contact-container">
+      <div class="contact-info">
+        <h3>Let’s Connect</h3>
+        <p>If you want to collaborate, ask questions, or just say hi, feel free to reach out.</p>
+
+        <div class="contact-item">📍 Titrinu, Ho, Ghana</div>
+        <div class="contact-item">📧 shalomprincedike1@gmail.com</div>
+        <div class="contact-item">📞 +233 50 334 7143/+233 55 068 7991</div>
+
+        <div class="contact-socials">
+          <a href="#">LinkedIn</a>
+          <a href="#">GitHub</a>
+          <a href="#">Twitter</a>
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="sendToWhatsApp(event)">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="tel" id="phone" placeholder="Your Phone Number" required>
+        <textarea id="message" placeholder="Your Message" required></textarea>
+
+        <button type="submit">
+            <i class="fab fa-whatsapp"></i> Send via WhatsApp
+        </button>
+
+        <p id="sentMsg" class="sent-message">
+            Message sent! Redirecting to WhatsApp…
+        </p>
+      </form>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Shalom Prince-Dike</p>
+  </footer>
+
+  <script>
+  function sendToWhatsApp(event) {
+        event.preventDefault(); // stop page reload
+
+        const name = document.getElementById("name").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const message = document.getElementById("message").value.trim();
+        const sentMsg = document.getElementById("sentMsg");
+
+        const myNumber = "233550687991"; // ← REPLACE WITH YOUR REAL NUMBER (NO +)
+
+        if (!name || !phone || !message) {
+          alert("Please fill in all fields.");
+          return;
+        }
+
+        const text = `
+        Hello Shalom!
+
+        Name: ${name}
+        Phone: ${phone}
+
+        Message: ${message}
+        `;
+
+        const encodedText = encodeURIComponent(text);
+        const whatsappURL = `https://wa.me/${myNumber}?text=${encodedText}`;
+
+        sentMsg.style.display = "block";
+
+        setTimeout(() => {
+          window.open(whatsappURL, "_blank");
+        }, 1200);
+    }
+</script>
+
+
+
+</body>
+</html>
